@@ -1,59 +1,49 @@
-README – Python Encryption and Decryption
+This is a Python-based command-line tool that scans files and directories for common patterns indicating hardcoded secrets.
 
-Project Overview
+The program uses regular expressions to identify potentially exposed credentials, passwords, API keys, tokens, and private keys.
 
-This project demonstrates two methods of encryption and decryption using Python: symmetric encryption and asymmetric encryption.
+## Requirements
 
-The program takes a short message, encrypts it, and then decrypts it back into its original readable form.
+- Python 3.8 or newer
+- No external libraries required
 
-Encryption Methods
+## Features
 
-1. Symmetric Encryption
+- Scans individual files.
+- Scans directories and subdirectories.
+- Detects API keys.
+- Detects hardcoded passwords.
+- Detects authentication tokens.
+- Detects private key headers.
+- Reports filenames and line numbers.
+- Uses logging to report errors.
+- Provides a command-line interface using argparse.
 
-The program uses Fernet encryption. Symmetric encryption uses the same secret key to encrypt and decrypt a message.
+## Detection Logic
 
-2. Asymmetric Encryption
+The program uses regular expressions to search for common secret patterns.
 
-The program uses RSA encryption. Asymmetric encryption uses two keys:
+### API Keys
+Looks for assignments containing API key identifiers, such as API_KEY or api-key.
 
-Public key: Encrypts the message.
+### Passwords
+Looks for variables named password, passwd, or pwd that contain assigned string values.
 
-Private key: Decrypts the message.
+### Tokens
+Searches for access tokens, authentication tokens, and client secrets.
 
-Requirements
+### Private Keys
+Searches for recognizable PEM private key headers.
 
-Python 3
+### Additional Patterns
+Also checks for recognizable AWS, GitHub, Slack, and Stripe credential formats.
 
-Cryptography library
+## How to Run
 
-Install the required library using:
+Scan an individual file:
 
-pip install cryptography
+python secret_scanner.py config.py
 
-How to Run
 
-Install the cryptography library.
 
-Save the Python code in a file named encryption.py.
-
-Open a terminal or command prompt.
-
-Run the program using:
-
-python encryption.py
-
-Expected Results
-
-The program displays:
-
-The original message.
-
-The encrypted message.
-
-The decrypted message.
-
-Both encryption methods should successfully decrypt the message and display the original text.
-
-Conclusion
-
-This project demonstrates how symmetric and asymmetric encryption work. It shows how encryption protects information and how decryption makes that information readable again.
+ALSO: Sorry for quality of the recording. GitHub has a file size limit, and a 1 minute clip above 480p will not allow me to upload. I apologize.
