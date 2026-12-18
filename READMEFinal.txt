@@ -17,28 +17,27 @@ The program uses regular expressions to identify potentially exposed credentials
 - Detects private key headers.
 - Reports filenames and line numbers.
 - Uses logging to report errors.
-- Provides a command-line interface using argparse.
 
-## Detection Logic
+Detection Logic
 
 The program uses regular expressions to search for common secret patterns.
 
-### API Keys
+API Keys
 Looks for assignments containing API key identifiers, such as API_KEY or api-key.
 
-### Passwords
+Passwords
 Looks for variables named password, passwd, or pwd that contain assigned string values.
 
-### Tokens
+Tokens
 Searches for access tokens, authentication tokens, and client secrets.
 
-### Private Keys
+Private Keys
 Searches for recognizable PEM private key headers.
 
-### Additional Patterns
+Additional Patterns
 Also checks for recognizable AWS, GitHub, Slack, and Stripe credential formats.
 
-## How to Run
+How to Run
 
 Scan an individual file:
 
